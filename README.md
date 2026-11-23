@@ -1,6 +1,6 @@
 # Super Mario 3D Land no ROG Ally
 
-Configuração de Bazzite para a recompilação Linux x86-64 de Okxmir, tag V1.1.0, commit `b664070d325c3b4a91c80f4cbd7d3ec899b8a0cb`. O jogo usa a ROM europeia fornecida pelo jogador. A cópia testada passou na verificação de código do port. O idioma instalado é inglês (`language=1`).
+Configuração de Bazzite para a recompilação Linux x86-64 de Okxmir, tag v1.0.9, commit `6c7819317a32c7b78ef9d800f5628e8210f93ffb`. O jogo usa a ROM europeia fornecida pelo jogador. A cópia testada passou na verificação de código do port. O idioma instalado é inglês (`language=1`).
 
 ## Compilar e configurar
 
@@ -21,6 +21,10 @@ O configurador verifica o SHA-256 do pacote HD, usa o extrator do próprio port 
 
 Adicione `jogar.sh` como atalho não Steam com a pasta do jogo como diretório inicial. O launcher inicia o executável Linux e grava o log em `logs/game.log`. Os saves ficam em `userdata/games/0004000000053f00/save`. Preserve `userdata` ao atualizar. F9 alterna entre as duas telas e a tela de jogo ampliada. Isso ajuda a acompanhar os diálogos da configuração inicial. R3 ou Tab alterna a visualização da tela de toque durante a fase.
 
-No Ally, o atalho abriu em inglês e o jogo chegou à fase W1-1. O log confirmou Vulkan, escala 4×, texturas HD e o reconhecimento do controle. As fases posteriores e a taxa sustentada de quadros ficaram fora desse teste. Para reverter apenas a correção do applet, use uma cópia limpa da mesma tag, recompile e troque o executável com o jogo fechado.
+## Desempenho medido no Ally
 
-[Projeto original](https://github.com/Okxmir/super-mario-3d-land-recompiled/tree/V1.1.0) · [Guia do pacote de texturas](https://github.com/TexturesGuide/SM3DL_4K_SetupGuide/wiki/Setup-Guide-&-F.A.Q)
+Na fase W1-1, a V1.1.0 apresentava cerca de 60 quadros/s no painel enquanto a simulação avançava apenas 20–22 vezes/s. Reduzir a escala interna de 4× para 2× teve pouco efeito. A v1.0.9 recuperou o ritmo original do jogo com a escala 4× e o pacote HD ativos. Em duas capturas separadas por oito segundos, o relógio da fase avançou dez unidades. Antes, avançava seis no mesmo intervalo.
+
+Em um teste de 30 segundos que incluiu corrida e saltos, as seis amostras registraram 29,9 quadros originais/s e 59,4–59,8 atualizações de imagem/s com interpolação Vulkan. A tela superior interna media 1712×960, composta em 1920×1080. A medição cobre a primeira fase. Para repetir, abra o jogo com a variável de ambiente `SM3DL_FPS=1` e consulte as linhas `fps:` e `graphics:` em `logs/game.log`.
+
+[Projeto original](https://github.com/Okxmir/super-mario-3d-land-recompiled/tree/v1.0.9) · [Guia do pacote de texturas](https://github.com/TexturesGuide/SM3DL_4K_SetupGuide/wiki/Setup-Guide-&-F.A.Q)

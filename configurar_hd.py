@@ -1,4 +1,4 @@
-"""Use the local Henriko Magnifico ZIP with the native V1.1.0 install."""
+"""Use the local Henriko Magnifico ZIP with the native v1.0.9 install."""
 import argparse
 import hashlib
 from pathlib import Path
@@ -6,7 +6,7 @@ import sys
 import tempfile
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("source", type=Path, help="V1.1.0 source checkout")
+parser.add_argument("source", type=Path, help="v1.0.9 source checkout")
 parser.add_argument("archive", type=Path, help="original 1080p texture ZIP")
 parser.add_argument("game", type=Path, help="private game directory")
 args = parser.parse_args()
