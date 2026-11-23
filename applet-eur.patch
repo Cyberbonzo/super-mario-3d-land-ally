@@ -1,0 +1,20 @@
+diff --git a/tools/prepare_runtime.py b/tools/prepare_runtime.py
+index 0923e52..04f5e4d 100644
+--- a/tools/prepare_runtime.py
++++ b/tools/prepare_runtime.py
+@@ -2013,12 +2013,13 @@ def applets(source):
+         "app == APPID_APPLICATION || app == 0 || app == prepared_applet;").replace(
+         "        case 0x004B:",
+         """        case 0x0006: { // GetAppletInfo
+-            if (req.arg(0) != APPID_MII_SELECTOR || prepared_applet != APPID_MII_SELECTOR) {
++            const auto app = req.arg(0);
++            if (app != prepared_applet || (app != APPID_MII_SELECTOR && app != APPID_ERROR)) {
+                 req.reply(1, 0, 0xc880cffa);
+                 break;
+             }
+             auto r = req.reply(7, 0);
+-            r.push(0x0000d402); // European Mii Selector title ID, low word.
++            r.push(app == APPID_ERROR ? 0x0000c502 : 0x0000d402); // European applet title ID, low word.
+             r.push(0x00040030);
+             r.push(0); // NAND
+             r.push(1); // Registered
